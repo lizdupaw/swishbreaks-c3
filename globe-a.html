@@ -1406,7 +1406,7 @@ onScroll();
    at(750,()=>I.classList.add('cutting'));at(1200,()=>{I.classList.add('split');hIn();});at(2150,fin);};
   I.addEventListener('click',fin);I.querySelector('.skip').addEventListener('click',e=>{e.stopPropagation();fin();});
   addEventListener('keydown',e=>{if(B.classList.contains('intro')&&e.key==='Escape')fin();});
-  rp.onclick=go;if(document.documentElement.classList.contains('nointro')){done=true;I.classList.add('out')}else go();return;}
+  rp.onclick=go;if(document.documentElement.classList.contains('nointro')){done=true;I.classList.add('out');/* 12/18 Liz "stats aren't showing": a skipped intro still tells the page it is done, so the stats and hero slideshow start */const fire=()=>dispatchEvent(new Event('introdone'));document.readyState==='loading'?addEventListener('DOMContentLoaded',fire,{once:true}):setTimeout(fire,0)}else go();return;}
  I.querySelectorAll('.sl,.cut').forEach(e=>e.remove());document.documentElement.classList.add('ripintro');
  function restartHero(){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});}
  function heroIn(){if(!B.classList.contains('heroin')){restartHero();B.classList.add('heroin');}}
@@ -1425,7 +1425,7 @@ onScroll();
  I.addEventListener('click',()=>{if(I.classList.contains('torn'))finish();else{tm.forEach(clearTimeout);tm=[];I.classList.add('tearing');at(450,()=>I.classList.add('torn'));at(700,()=>{I.classList.add('pulled','drop');heroIn();});at(1500,finish);}});
  I.querySelector('.skip').addEventListener('click',e=>{e.stopPropagation();finish();});
  addEventListener('keydown',e=>{if(B.classList.contains('intro')&&e.key==='Escape')finish();});
- document.getElementById('rp').onclick=play;if(document.documentElement.classList.contains('nointro')){done=true;I.classList.add('out')}else play();})();
+ document.getElementById('rp').onclick=play;if(document.documentElement.classList.contains('nointro')){done=true;I.classList.add('out');/* 12/18 Liz "stats aren't showing": a skipped intro still tells the page it is done, so the stats and hero slideshow start */const fire=()=>dispatchEvent(new Event('introdone'));document.readyState==='loading'?addEventListener('DOMContentLoaded',fire,{once:true}):setTimeout(fire,0)}else play();})();
 </script>
 <script>/* 12/9: Big Hits card now matches its rip video (assets/rips/ae.mp4 = AE Logoman rip). Card photo: Dropbox /Swish Breaks/Photography/Foil 1of1 Photos/Anthony Edwards Logoman.jpg. Set name per Swish's own graphic "Eminence Logoman Patch Auto 1/1"; year not stated in sources, TBC. ?pull=lotg restores the Figma card (Love of the Game), which has no rip video */
 if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').forEach(i=>{i.src='assets/imgPullOfTheWeekCard.webp';});const d=document.getElementById('pullset');if(d)d.textContent='2024-25 Panini Eminence Love of the Game Signatures Platinum';const im=document.querySelector('#pc .pullimg');if(im)im.alt='2024-25 Panini Eminence Love of the Game Signatures Platinum, Anthony Edwards, 1/1';}</script>
