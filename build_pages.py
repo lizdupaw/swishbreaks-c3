@@ -1982,6 +1982,9 @@ for f in list(PAGES):
         PAGES[f] = PAGES[f].replace('</body>', REPJS + '</body>', 1)
 # 12/18 cleanup: let "Player/Character" break after the slash on phones (text unchanged)
 PAGES['learn.html'] = PAGES['learn.html'].replace('<h3>Player/Character breaks</h3>', '<h3>Player/<wbr>Character breaks</h3>')
+# 12/18 Liz: footer logo goes to the homepage (homepage itself scrolls to top)
+for f in PAGES:
+    PAGES[f] = PAGES[f].replace('<a class="flogo" href="#top"', '<a class="flogo" href="index.html"')
 for f, h in PAGES.items():
     open(f, 'w').write(h)
 print('pages:', ', '.join(PAGES))

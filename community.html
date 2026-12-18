@@ -1334,7 +1334,7 @@ if(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=docume
 <footer id="footer">
   <div class="join rv"><div><h2 class="d">Join the<br>community.</h2><p>Big hits, new drops and the next live break. Straight to your inbox.</p></div><form id="join"><input type="email" placeholder="Your email" aria-label="Email" required><button class="btn blue" type="submit">Sign me up</button></form></div>
   <div class="fgrid">
-    <div><img src="assets/ftLogo.svg" alt="Swish Breaks"><p class="tagl">Live breaking, all day, every day.<br>A new era for the hobby.</p></div>
+    <div><a class="flogo" href="index.html" aria-label="Swish Breaks home"><img src="assets/ftLogo.svg" alt="Swish Breaks"></a><p class="tagl">Live breaking, all day, every day.<br>A new era for the hobby.</p></div>
     <div><h4>Explore</h4><a href="watch.html">Watch</a><a href="about.html">About</a><a href="community.html">Swish Community</a><a href="learn.html">Learn</a><a href="#" data-soon>Help</a></div>
     <div><h4>Follow</h4><a href="#">Whatnot →</a><a href="#">TikTok →</a><a href="#">Fanatics Live →</a><a href="#">Instagram →</a><a href="#">Snapchat →</a></div>
     <div><h4>Contact</h4><a href="mailto:help@swishbreaks.com">Support · help@swishbreaks.com</a></div>
@@ -2660,6 +2660,8 @@ html:not(.cleanold) body.ip-community:not(.clold) #faq{padding-top:clamp(64px,7v
 @media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) #page #team2 h2{font-size:clamp(26px,7.4vw,36px)!important}}
 /* 12/18 copy check: the Wall subhead "Pulled live. Celebrated together." (Page Copy doc) was hidden when it doubled as the hero line; the hero line is now "Collectors from everywhere in one place.", so it shows again */
 html:not(.cleanold) body.ip-community:not(.clold) #wall .wallhd .tg{display:block;color:rgba(255,255,255,.8)}
+/* 12/18 footer logo links home */
+footer .flogo{display:inline-block;line-height:0}footer .flogo img{transition:opacity .2s}footer .flogo:hover img{opacity:.85}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
