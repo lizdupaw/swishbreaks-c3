@@ -1149,3 +1149,25 @@ html:not(.cleanold) body.ip-community:not(.clold) #faq{padding-top:clamp(64px,7v
 html:not(.cleanold) body.ip-community:not(.clold) #wall .wallhd .tg{display:block;color:rgba(255,255,255,.8)}
 /* 12/18 footer logo links home */
 footer .flogo{display:inline-block;line-height:0}footer .flogo img{transition:opacity .2s}footer .flogo:hover img{opacity:.85}
+/* ===== 12/18 Liz phone fixes ("off the screen and scrolling", "spacing"). ?mob=old = before ===== */
+@media (max-width:760px){
+/* Watch: platform filter pills wrap instead of running off screen */
+html:not(.mobold) body .pfbar{flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;gap:8px!important}
+html:not(.mobold) body .pfbar>*{flex:none}
+/* Community FAQ: topic tabs wrap */
+html:not(.mobold) body .fqpl{flex-wrap:wrap!important;overflow:visible!important;margin-right:0!important;padding-right:0!important}
+/* About Our Story orbit: card anchored under the photos, nothing over the headline, height follows the card */
+html.st2d:not(.orbmobold) .orb{height:auto!important;margin-top:8px}
+html.st2d:not(.orbmobold) .oc{top:168px!important}
+html.st2d:not(.orbmobold) .oph:nth-child(1){top:-160px!important;left:4%!important}
+html.st2d:not(.orbmobold) .oph:nth-child(2){top:-150px!important;right:4%!important}
+html.st2d:not(.orbmobold) .ocn{bottom:0!important}
+/* About team: swipe rail runs to the screen edge so the next card reads as swipeable, not clipped */
+html:not(.mobold) body.ip-about #tmrail{margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
+}
+@media (max-width:760px){
+html:not(.mobold) body .fqpl{gap:6px!important}
+html:not(.mobold) body .fqpl button{min-height:0!important;height:36px!important;padding:0 13px!important;font-size:11px!important;letter-spacing:.06em!important;gap:6px!important}
+html.st2d:not(.orbmobold) .ocn{bottom:auto!important}
+}
+@media (max-width:760px){html:not(.mobold) body.ip-watch #page h2 .nw{white-space:nowrap}html:not(.mobold) body.ip-watch:not(.hsold) #page h2:has(.nw){font-size:min(clamp(28px,8.4vw,36px),7.6vw)!important}}

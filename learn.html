@@ -2617,6 +2617,28 @@ html:not(.cleanold) body.ip-community:not(.clold) #faq{padding-top:clamp(64px,7v
 html:not(.cleanold) body.ip-community:not(.clold) #wall .wallhd .tg{display:block;color:rgba(255,255,255,.8)}
 /* 12/18 footer logo links home */
 footer .flogo{display:inline-block;line-height:0}footer .flogo img{transition:opacity .2s}footer .flogo:hover img{opacity:.85}
+/* ===== 12/18 Liz phone fixes ("off the screen and scrolling", "spacing"). ?mob=old = before ===== */
+@media (max-width:760px){
+/* Watch: platform filter pills wrap instead of running off screen */
+html:not(.mobold) body .pfbar{flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;gap:8px!important}
+html:not(.mobold) body .pfbar>*{flex:none}
+/* Community FAQ: topic tabs wrap */
+html:not(.mobold) body .fqpl{flex-wrap:wrap!important;overflow:visible!important;margin-right:0!important;padding-right:0!important}
+/* About Our Story orbit: card anchored under the photos, nothing over the headline, height follows the card */
+html.st2d:not(.orbmobold) .orb{height:auto!important;margin-top:8px}
+html.st2d:not(.orbmobold) .oc{top:168px!important}
+html.st2d:not(.orbmobold) .oph:nth-child(1){top:-160px!important;left:4%!important}
+html.st2d:not(.orbmobold) .oph:nth-child(2){top:-150px!important;right:4%!important}
+html.st2d:not(.orbmobold) .ocn{bottom:0!important}
+/* About team: swipe rail runs to the screen edge so the next card reads as swipeable, not clipped */
+html:not(.mobold) body.ip-about #tmrail{margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
+}
+@media (max-width:760px){
+html:not(.mobold) body .fqpl{gap:6px!important}
+html:not(.mobold) body .fqpl button{min-height:0!important;height:36px!important;padding:0 13px!important;font-size:11px!important;letter-spacing:.06em!important;gap:6px!important}
+html.st2d:not(.orbmobold) .ocn{bottom:auto!important}
+}
+@media (max-width:760px){html:not(.mobold) body.ip-watch #page h2 .nw{white-space:nowrap}html:not(.mobold) body.ip-watch:not(.hsold) #page h2:has(.nw){font-size:min(clamp(28px,8.4vw,36px),7.6vw)!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2886,7 +2908,7 @@ const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math
 
 /* 12/18 Our Story ?st2=d: orbit carousel */
 (function(){const go=()=>{const O=document.querySelector('.orb');if(!O||!document.documentElement.classList.contains('st2d'))return;const C=[...O.querySelectorAll('.oc')],n=C.length,N=O.querySelector('.evn b'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,rot=0,tgt=0,raf=0;
-const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,OSZ=document.documentElement.classList.contains('osz'),SS=OSZ?.56:.72,PW=OSZ?((O.querySelector('.oph')||{}).offsetWidth||100):0,Rx=ph?W*1.1:OSZ?Math.min(cw*.5+cw*SS*.5+PW*.95+12,innerWidth/2-cw*SS*.5-20):Math.min(cw*.5+cw*SS*.5+Math.min(60,W*.03),innerWidth/2-cw*SS*.5-24),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:(ph&&Math.abs(a)>.3?0:Math.min(1,(z+.2)*6));c.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.42)'})};
+const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,OSZ=document.documentElement.classList.contains('osz'),SS=OSZ?.56:.72,PW=OSZ?((O.querySelector('.oph')||{}).offsetWidth||100):0,Rx=ph?W*1.1:OSZ?Math.min(cw*.5+cw*SS*.5+PW*.95+12,innerWidth/2-cw*SS*.5-20):Math.min(cw*.5+cw*SS*.5+Math.min(60,W*.03),innerWidth/2-cw*SS*.5-24),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:(ph&&Math.abs(a)>.3?0:Math.min(1,(z+.2)*6));c.style.transform=`translate(-50%,${ph&&!document.documentElement.classList.contains('orbmobold')?'0':'-50%'}) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.42)'});if(ph&&!document.documentElement.classList.contains('orbmobold')){const T=parseFloat(getComputedStyle(C[0]).top)||0;const hb=T+C[cur].offsetHeight+20,nv=O.querySelector('.ocn');if(nv){nv.style.top=hb+'px';nv.style.bottom='auto'}O.style.minHeight=(hb+44)+'px'}else{O.style.minHeight='';const nv=O.querySelector('.ocn');if(nv){nv.style.top='';nv.style.bottom=''}}};
 const anim=()=>{const d=tgt-rot;if(Math.abs(d)<.002){rot=tgt;lay();raf=0;return}rot+=d*.12;lay();raf=requestAnimationFrame(anim)};
 const set=i=>{const k=((i%n)+n)%n;let d=k-((Math.round(tgt)%n)+n)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(tgt)+d;cur=k;C.forEach((c,j)=>{c.classList.toggle('on',j===k);c.setAttribute('aria-hidden',j===k?'false':'true')});N.textContent=String(k+1).padStart(2,'0');if(RM){rot=tgt;lay()}else if(!raf)raf=requestAnimationFrame(anim)};
 C.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==cur)set(i)}));
@@ -2964,6 +2986,9 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 (()=>{const b=document.getElementById('text-swish-band');if(!b||!document.documentElement.classList.contains('smsphone'))return;b.classList.add('js-sph');if(!('IntersectionObserver' in window)){b.classList.add('on');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('on');o.disconnect()}}),{threshold:.35});o.observe(b)})();
 (()=>{if(/[?&]cbbtn=old/.test(location.search))document.documentElement.classList.add('cbbtnold')})();
 (()=>{if(/[?&]clean=old/.test(location.search))document.documentElement.classList.add('cleanold')})();
+
+/* 12/18 Liz mobile fixes: ?mob=old restores the previous phone layout */
+(function(){if(/[?&]mob=old/.test(location.search))document.documentElement.classList.add('orbmobold','mobold')})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
