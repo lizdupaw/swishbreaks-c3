@@ -1208,3 +1208,13 @@ html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:clamp(12px
 @media (max-width:1199px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){grid-auto-columns:calc((100% - 3*var(--tg))/4)!important}}
 @media (max-width:900px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:14px;grid-auto-columns:calc((100% - var(--tg))/2)!important}}
 @media (max-width:560px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){grid-auto-columns:100%!important}}
+
+/* 12/29 Liz "Confirm its mobile friendly - it HAS to be perfect": phone audit fixes. Big Hits wall titles wrap (2 lines, cards stay aligned), crumb tap area 44px, eyebrow/disclaimer/name tips no smaller than 10-11px, +4 button bigger hit area */
+@media (max-width:760px){body.wallrail #wall .wall .hit h4{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;min-height:2.3em}body .crumb{min-height:44px;align-items:center}}
+@media (max-width:760px){body p.over{font-size:11px!important}html:not(.ftold) body footer .disc,html body .disc{font-size:10.5px!important;line-height:1.6}.cf .tip{font-size:10px!important}.cf .tip b{font-size:11px!important}.crewrow button.more{position:relative}.crewrow button.more::after{content:"";position:absolute;inset:-8px}}
+/* 12/29 mobile audit: careers button fits one line on phones (was wrapping to two) */
+@media (max-width:560px){body.ip-about a.btn[href^="mailto:careers"]{font-size:11px!important;letter-spacing:.05em!important;padding-left:18px!important;padding-right:18px!important;max-width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.3}}
+/* 12/29 mobile audit: same tap-target fixes on any touch screen (phone landscape is wider than 760) */
+@media (pointer:coarse){body .crumb{min-height:44px;display:inline-flex;align-items:center}.crewrow button.more,button.arw,nav.top .links>a:not(.pill){position:relative}.crewrow button.more::after,button.arw::after,.crewrow button.cf::after{content:"";position:absolute;inset:-7px}nav.top .links>a:not(.pill)::after{content:"";position:absolute;inset:-13px -6px}}
+/* 12/29 mobile audit: wall names had no floor (10px on Galaxy Fold / small tablets). 14px floor; desktop 1180+ unchanged (rule stops at 1179) */
+@media (min-width:761px) and (max-width:1179px){body.wallrail #wall .wall .hit h4{font-size:max(14px,min(1.25vw,2.2vh,22px))!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important}}
