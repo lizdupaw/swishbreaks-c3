@@ -970,6 +970,7 @@ const R2={
  'SWISH BATS':[['BT','@swish_bt',F,'bt.webp'],['JB','@jb_swishbreaks',F,'jb.webp'],['Glen','@swish_glen',F,'glen.webp'],['Slice','@swish_slice',F,'slice.webp'],['Squintz','@swish_squintz',F],['Zeus','@swish_zeus',F,'zeus.webp']],
  'SWISH HITS':[['Big Country','@Swish_BigCountry',W,'big-country.webp'],['Witz','@swish_witz',W,'witz.webp'],['Vandy','@swish.vandy',W,'vandy.webp']],
  'SWISH RIPS':[['Natedawg','@swish_natedawg',T,'nate-dawg.webp'],['Clover','@swish.clover',T,'clover.webp'],['Joey','@swish.joey',T,'joey.webp']],
+ 'SWISH GRAILS':[['Breezy','@swish.breezy',T,'breezy.webp'],['Zone','',T,'zone.webp'],['Mintz','',T,'mintz.webp'],['BtOmZz','@swishbtomzz',T,'btomz.webp']],/* 12/29 Liz: Grails = 10th channel. Crew, handles, platform: client STREAMER INFO sheet (Channel = SwishGrails); headshots already in assets/crew + faces3 */
  'SWISH SMASH':[['Mr. C','@swishmrc',W,'mr-c.webp'],['RC','@swish.rc',W,'rc.webp']],
  'SWISH POKE':[['Vin','@swishvin',W,'vin.webp'],['Amaan','@swishamaan',W,'amaan.webp'],['Will','@swish_willy',W],['T-Rose','@troseswish',T,'t-rose.webp'],['Saint','@swish_saint',T],['Mikey','',T,'mikey.webp'],['ChiChi','@swishchichi',T,'chichi.webp']]};
 // S = Figma 219:1866/1869 exactly: white, top half behind the cut-out, bottom half in front. Raw sheet photos have no cut-out, so only the lower half shows on hover (the top half would cover faces)
@@ -985,6 +986,7 @@ function bioPanel(n,h,p){const d=BIOS[bkey(n)];let o=`<div class="bp"><p class="
  if(d.pull)o+=`<div class="pl"><span class="lb">Best pull</span><span>${esc(d.pull)}</span></div>`;
  o+=d.bio?`<p class="tx">${esc(d.bio)}</p>`:'<p class="nd">Bio needed (not on the sheet yet).</p>';
  return o+'</div>';}
+/* 12/29 Liz: ?ch=9 = previous 9 channels (no Grails card, no Grails crew tab) */const CH9=/[?&]ch=9(?:&|$)/.test(location.search);if(CH9)delete R2['SWISH GRAILS'];
 let cur='SWISH BREAKS',dealt=false;
 $('#tabs').innerHTML=Object.keys(R2).map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');
 function well(n,img){if(HOLD&&img&&NEWH.includes(img.replace(/\.\w+$/,'')))img=img.replace('.webp','.jpg');if(!img)return `<div class="well"><div class="ph">Headshot needed<br><small style="opacity:.7">${esc(n)}</small></div></div>`;
@@ -1032,7 +1034,7 @@ const COVQ=/[?&]ch=covers/.test(location.search);
 const COV={'breaks|Whatnot':'breaks-wn','breaks|Fanatics Live':'breaks-fl','breaks|TikTok':'breaks-tt','bats|Fanatics Live':'bats-fl','rips|TikTok':'rips-tt','smash|Whatnot':'smash-wn','poke|TikTok':'poke-tt','poke|Whatnot':'poke-wn','wax|Whatnot':'hits-wn','grails|TikTok':'grails-tt'};
 /* C2 12/11: new Poke covers (yellow neon) from Dropbox 1080x1920 LIVE ON CHANNEL (Poke_TT_LiveOn, Poke_WN_ChannelLive, 12/11). ?poke=old = previous blue stadium covers */
 if(/[?&]poke=old/.test(location.search)){COV['poke|TikTok']='poke-tt-old';COV['poke|Whatnot']='poke-wn-old';}
-const CHL=COVQ?[...CH.map(r=>r[1]==='poke'?[...r.slice(0,5),[T],r[6]]:r),['SWISH GRAILS','grails','One-liner needed.',[],null,[T],null]]:CH;
+const CHL=COVQ?[...CH.map(r=>r[1]==='poke'?[...r.slice(0,5),[T],r[6]]:r),['SWISH GRAILS','grails','One-liner needed.',[],null,[T],null]]:(CH9?CH:[...CH.slice(0,4),['SWISH GRAILS','grails','<span style="color:var(--lime)">One-liner needed</span>',[],'SWISH GRAILS',[T],null],...CH.slice(4)]);/* 12/29 Liz: 10 channels by default; Grails has a cover but no clip yet, and no one-liner (the doc only gives its long “What we break” line, used on Watch) */
 const PFS=[W,T,F],TILES=CHOLD?CH.map(r=>[...r,null,null]):CHL.flatMap(r=>r[5].map(x=>[...r.slice(0,5),[x],r[6],x,COV[r[1]+'|'+x]||null]));
 /* C2 12/15 (Andrew): ALL is grouped by platform so the 3 Breaks tiles aren't side by side: Whatnot (Breaks, Hits, Smash, Poke), TikTok (Breaks, Rips, Poke), Fanatics Live (Breaks, Bats). ?chorder=channel = old (by channel) */
 if(!CHOLD&&!/[?&]chorder=channel/.test(location.search))TILES.sort((a,b)=>PFS.indexOf(a[7])-PFS.indexOf(b[7]));
