@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* 12/18 Liz "footer on mobile def needs work": new phone + tablet footer, ?ft=old = previous */if(/[?&]ft=old/.test(location.search))document.documentElement.classList.add('ftold');/* 12/18 Liz: photos were blank in the Claude viewer, which no longer loads lazy images inside its frame. Inside a frame only, images load right away. No visual change; a normal browser tab keeps lazy loading */(function(){try{if(window.top===window)return}catch(e){}const f=n=>{if(n.tagName==='IMG'&&n.loading==='lazy')n.loading='eager';else if(n.querySelectorAll)n.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')};new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&f(n)))).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<script>if(/[?&]bhk=off/.test(location.search))document.documentElement.classList.add('bhkoff');/* 12/18 Liz "footer on mobile def needs work": new phone + tablet footer, ?ft=old = previous */if(/[?&]ft=old/.test(location.search))document.documentElement.classList.add('ftold');/* 12/18 Liz: photos were blank in the Claude viewer, which no longer loads lazy images inside its frame. Inside a frame only, images load right away. No visual change; a normal browser tab keeps lazy loading */(function(){try{if(window.top===window)return}catch(e){}const f=n=>{if(n.tagName==='IMG'&&n.loading==='lazy')n.loading='eager';else if(n.querySelectorAll)n.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')};new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&f(n)))).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Join on Whatnot · Swish Breaks Site C3</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -645,7 +645,7 @@ html:not(.ftold) .legal nav{display:grid!important;grid-template-columns:1fr 1fr
 html:not(.ftold) .legal nav a{padding:7px 0!important;font-size:10.5px}
 html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
 }
-/* 12/17 Liz: heading sizes were all over the place. One scale on the subpages: hero h1 44px @1440, section h2 52px @1440, small in-section h2 24px. ?hs=old = previous *//* 12/17 heading audit: Watch channel list title stays panel size (52px is clipped in the narrow rail) */body.ip:not(.hsold) #page .drail h2{font-size:clamp(18px,1.67vw,32px)!important;line-height:1.05!important}/* 12/17 heading audit: desktop fit uses the real (narrow-letter weighted) line width so every hero h1 lands on 44px at 1440 */@media (min-width:1100px){html body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(28px,3.05vw,60px),calc(100cqw / (var(--nd,var(--n)) * .87)))!important}}@media (min-width:761px){html body.ip-join.hra:not(.hsold) .hero .par{left:52.5%}html body.ip-join.hra:not(.hsold) .hero .cnt{right:48.5%}}body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(28px,3.05vw,60px),calc(100cqw / (var(--n) * .87)))!important}body.ip:not(.hsold) #page h2,body.ip:not(.hsold) footer h2{font-size:clamp(30px,3.6vw,72px)!important;line-height:.96!important}@media (max-width:760px){body.ip:not(.hsold) #page h2,body.ip:not(.hsold) footer h2{font-size:clamp(28px,8.4vw,36px)!important}body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(21px,7.4vw,30px),calc(100cqw / (var(--n) * .87)))!important}}
+/* 12/28 Cael: Big Hits header */html:not(.bhkoff) .rip .bhk{position:absolute;left:var(--pad);top:clamp(96px,11vh,140px);z-index:6;margin:0;transition:opacity .5s}html.bhkoff .rip .bhk{display:none}.rip .stage:has(.hits.landed) .bhk{opacity:0}@media (max-width:760px),(pointer:coarse) and (max-height:500px){html:not(.bhkoff) .rip .bhk{position:relative;top:auto;left:auto;padding:0 var(--pad);margin:0 0 8px}}/* 12/17 Liz: heading sizes were all over the place. One scale on the subpages: hero h1 44px @1440, section h2 52px @1440, small in-section h2 24px. ?hs=old = previous *//* 12/17 heading audit: Watch channel list title stays panel size (52px is clipped in the narrow rail) */body.ip:not(.hsold) #page .drail h2{font-size:clamp(18px,1.67vw,32px)!important;line-height:1.05!important}/* 12/17 heading audit: desktop fit uses the real (narrow-letter weighted) line width so every hero h1 lands on 44px at 1440 */@media (min-width:1100px){html body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(28px,3.05vw,60px),calc(100cqw / (var(--nd,var(--n)) * .87)))!important}}@media (min-width:761px){html body.ip-join.hra:not(.hsold) .hero .par{left:52.5%}html body.ip-join.hra:not(.hsold) .hero .cnt{right:48.5%}}body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(28px,3.05vw,60px),calc(100cqw / (var(--n) * .87)))!important}body.ip:not(.hsold) #page h2,body.ip:not(.hsold) footer h2{font-size:clamp(30px,3.6vw,72px)!important;line-height:.96!important}@media (max-width:760px){body.ip:not(.hsold) #page h2,body.ip:not(.hsold) footer h2{font-size:clamp(28px,8.4vw,36px)!important}body.ip:not(.hsold) .hero h1.d{font-size:min(clamp(21px,7.4vw,30px),calc(100cqw / (var(--n) * .87)))!important}}
 
 /* ---------- C3 inner pages (v2: homepage components) ---------- */
 /* 12/16 v2.1 (Liz: body copy is massive): --bt = body text, --bl = intro/lead text. ?type=big = previous sizes */
@@ -2629,6 +2629,22 @@ html:not(.mobold) body .fqpl button{min-height:0!important;height:36px!important
 html.st2d:not(.orbmobold) .ocn{bottom:auto!important}
 }
 @media (max-width:760px){html:not(.mobold) body.ip-watch #page h2 .nw{white-space:nowrap}html:not(.mobold) body.ip-watch:not(.hsold) #page h2:has(.nw){font-size:min(clamp(28px,8.4vw,36px),7.6vw)!important}}
+/* ===== 12/28 Cael call ===== */
+/* About hero: corner arrow removed ("what is this arrow supposed to go to... I'd probably just remove it"). Notch shape stays. ?aharr=on = arrow back */
+html:not(.aharron) body.ip-about .ahn{display:none}
+/* About team split: Leadership + Management (?team=pills = previous single section with pills) */
+html:not(.teampills) body .tm2.tmpillsv{display:none!important}html.teampills body .tm2.tmsplit{display:none!important}
+html:not(.teampills) body .tm2.tm-mgmt{padding-top:0!important}
+html:not(.teampills) body .tm2.tm-lead{padding-bottom:clamp(48px,5vw,90px)!important}
+/* Community Text Swish: subheader from the call ("to get instant update", Cael). ?ts=old = before */
+html.tsold body .tsub{display:none}
+body .cnx .tsub{margin:14px 0 4px}
+/* Watch: 55+ once, bigger, beside the channels header. ?w55=old = before (hero line back, small label) */
+html:not(.w55old) body .w55h{display:none}
+html:not(.w55old) body.ip-watch #channels .side b{font-size:clamp(18px,1.45vw,28px);color:#fff;line-height:1.05}
+html:not(.w55old) body.ip-watch #channels .side b em{display:block;font-style:normal;font-size:clamp(56px,5vw,96px);line-height:.88;color:var(--cyan);letter-spacing:.01em;margin-bottom:6px}
+html.w55old body.ip-watch #channels .side b em{font-style:normal}
+body .smsph .sphl .tsub{margin:10px 0 18px}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2979,6 +2995,8 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 
 /* 12/18 Liz mobile fixes: ?mob=old restores the previous phone layout */
 (function(){if(/[?&]mob=old/.test(location.search))document.documentElement.classList.add('orbmobold','mobold')})();
+/* 12/28 Cael call toggles */
+(function(){const q=location.search,H=document.documentElement;if(/[?&]aharr=on/.test(q))H.classList.add('aharron');if(/[?&]team=pills/.test(q))H.classList.add('teampills');if(/[?&]ts=old/.test(q))H.classList.add('tsold');if(/[?&]w55=old/.test(q))H.classList.add('w55old')})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

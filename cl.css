@@ -1171,3 +1171,19 @@ html:not(.mobold) body .fqpl button{min-height:0!important;height:36px!important
 html.st2d:not(.orbmobold) .ocn{bottom:auto!important}
 }
 @media (max-width:760px){html:not(.mobold) body.ip-watch #page h2 .nw{white-space:nowrap}html:not(.mobold) body.ip-watch:not(.hsold) #page h2:has(.nw){font-size:min(clamp(28px,8.4vw,36px),7.6vw)!important}}
+/* ===== 12/28 Cael call ===== */
+/* About hero: corner arrow removed ("what is this arrow supposed to go to... I'd probably just remove it"). Notch shape stays. ?aharr=on = arrow back */
+html:not(.aharron) body.ip-about .ahn{display:none}
+/* About team split: Leadership + Management (?team=pills = previous single section with pills) */
+html:not(.teampills) body .tm2.tmpillsv{display:none!important}html.teampills body .tm2.tmsplit{display:none!important}
+html:not(.teampills) body .tm2.tm-mgmt{padding-top:0!important}
+html:not(.teampills) body .tm2.tm-lead{padding-bottom:clamp(48px,5vw,90px)!important}
+/* Community Text Swish: subheader from the call ("to get instant update", Cael). ?ts=old = before */
+html.tsold body .tsub{display:none}
+body .cnx .tsub{margin:14px 0 4px}
+/* Watch: 55+ once, bigger, beside the channels header. ?w55=old = before (hero line back, small label) */
+html:not(.w55old) body .w55h{display:none}
+html:not(.w55old) body.ip-watch #channels .side b{font-size:clamp(18px,1.45vw,28px);color:#fff;line-height:1.05}
+html:not(.w55old) body.ip-watch #channels .side b em{display:block;font-style:normal;font-size:clamp(56px,5vw,96px);line-height:.88;color:var(--cyan);letter-spacing:.01em;margin-bottom:6px}
+html.w55old body.ip-watch #channels .side b em{font-style:normal}
+body .smsph .sphl .tsub{margin:10px 0 18px}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>/* 12/18 Liz "footer on mobile def needs work": new phone + tablet footer, ?ft=old = previous */if(/[?&]ft=old/.test(location.search))document.documentElement.classList.add('ftold');/* 12/18 Liz: photos were blank in the Claude viewer, which no longer loads lazy images inside its frame. Inside a frame only, images load right away. No visual change; a normal browser tab keeps lazy loading */(function(){try{if(window.top===window)return}catch(e){}const f=n=>{if(n.tagName==='IMG'&&n.loading==='lazy')n.loading='eager';else if(n.querySelectorAll)n.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')};new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&f(n)))).observe(document.documentElement,{childList:true,subtree:true})})();</script><script>/* 12/18 Liz: refreshing always went back to the homepage and replayed the intro. Now a refresh reopens the page you were on, and the intro plays once per visit (the replay button and ?intro=on still play it) */(function(){var S;try{S=sessionStorage;S.setItem('swt','1')}catch(e){try{S=localStorage}catch(x){S=null}}if(!S)return;const q=location.search;try{const l=S.getItem('swlast'),h=S.getItem('swgohome');S.removeItem('swgohome');if(l&&l.indexOf('index.html')!==0&&!h&&!/[?&]home=1/.test(q)){S.setItem('swfrom','reload');location.replace(l);return}S.setItem('swlast','index.html');}catch(e){}})();/* 12/18 Liz: "the intro animation didnt play". The intro now plays every time the homepage is opened or refreshed; it is skipped only when you arrive from another page of the site (logo, nav, back). ?intro=on always plays, ?intro=once = the old once-per-tab rule */(function(){const q=location.search,H=document.documentElement;if(/[?&]intro=on/.test(q))return;if(/[?&]intro=once/.test(q)){try{if(sessionStorage.getItem('swintro'))H.classList.add('nointro');sessionStorage.setItem('swintro','1')}catch(e){}return}let t='navigate';try{t=(performance.getEntriesByType('navigation')[0]||{}).type||t}catch(e){}if(t==='reload')return;let inside=false;try{const r=new URL(document.referrer);inside=r.origin===location.origin&&r.pathname!==location.pathname}catch(e){}if(inside||t==='back_forward')H.classList.add('nointro')})();window.PHONE=()=>innerWidth<=760||matchMedia('(pointer:coarse) and (max-height:500px)').matches;/* 12/10: phones in either orientation get the phone layout */if(/[?&]scroll=long/.test(location.search))document.documentElement.classList.add('slong');if(/[?&]mpin=1/.test(location.search))document.documentElement.classList.add('mpin')/* 12/10: ?mpin=1 keeps the old pinned Who We Are on phones */</script>
+<head><script>if(/[?&]bhk=off/.test(location.search))document.documentElement.classList.add('bhkoff');/* 12/18 Liz "footer on mobile def needs work": new phone + tablet footer, ?ft=old = previous */if(/[?&]ft=old/.test(location.search))document.documentElement.classList.add('ftold');/* 12/18 Liz: photos were blank in the Claude viewer, which no longer loads lazy images inside its frame. Inside a frame only, images load right away. No visual change; a normal browser tab keeps lazy loading */(function(){try{if(window.top===window)return}catch(e){}const f=n=>{if(n.tagName==='IMG'&&n.loading==='lazy')n.loading='eager';else if(n.querySelectorAll)n.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')};new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&f(n)))).observe(document.documentElement,{childList:true,subtree:true})})();</script><script>/* 12/18 Liz: refreshing always went back to the homepage and replayed the intro. Now a refresh reopens the page you were on, and the intro plays once per visit (the replay button and ?intro=on still play it) */(function(){var S;try{S=sessionStorage;S.setItem('swt','1')}catch(e){try{S=localStorage}catch(x){S=null}}if(!S)return;const q=location.search;try{const l=S.getItem('swlast'),h=S.getItem('swgohome');S.removeItem('swgohome');if(l&&l.indexOf('index.html')!==0&&!h&&!/[?&]home=1/.test(q)){S.setItem('swfrom','reload');location.replace(l);return}S.setItem('swlast','index.html');}catch(e){}})();/* 12/18 Liz: "the intro animation didnt play". The intro now plays every time the homepage is opened or refreshed; it is skipped only when you arrive from another page of the site (logo, nav, back). ?intro=on always plays, ?intro=once = the old once-per-tab rule */(function(){const q=location.search,H=document.documentElement;if(/[?&]intro=on/.test(q))return;if(/[?&]intro=once/.test(q)){try{if(sessionStorage.getItem('swintro'))H.classList.add('nointro');sessionStorage.setItem('swintro','1')}catch(e){}return}let t='navigate';try{t=(performance.getEntriesByType('navigation')[0]||{}).type||t}catch(e){}if(t==='reload')return;let inside=false;try{const r=new URL(document.referrer);inside=r.origin===location.origin&&r.pathname!==location.pathname}catch(e){}if(inside||t==='back_forward')H.classList.add('nointro')})();window.PHONE=()=>innerWidth<=760||matchMedia('(pointer:coarse) and (max-height:500px)').matches;/* 12/10: phones in either orientation get the phone layout */if(/[?&]scroll=long/.test(location.search))document.documentElement.classList.add('slong');if(/[?&]mpin=1/.test(location.search))document.documentElement.classList.add('mpin')/* 12/10: ?mpin=1 keeps the old pinned Who We Are on phones */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swish Breaks Site C3</title><!-- 12/10: tab title + Swish logo icon (was the internal prototype name) --><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -645,7 +645,7 @@ html:not(.ftold) .legal nav{display:grid!important;grid-template-columns:1fr 1fr
 html:not(.ftold) .legal nav a{padding:7px 0!important;font-size:10.5px}
 html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
 }
-
+/* 12/28 Cael: Big Hits header */html:not(.bhkoff) .rip .bhk{position:absolute;left:var(--pad);top:clamp(96px,11vh,140px);z-index:6;margin:0;transition:opacity .5s}html.bhkoff .rip .bhk{display:none}.rip .stage:has(.hits.landed) .bhk{opacity:0}@media (max-width:760px),(pointer:coarse) and (max-height:500px){html:not(.bhkoff) .rip .bhk{position:relative;top:auto;left:auto;padding:0 var(--pad);margin:0 0 8px}}
 /* ===== GLOBE OPTION B: cities light up + live tiles populate on scroll ===== */
 .size{height:260vh}html.glong .size{height:360vh}/* 12/15 Steven: took too long to scroll; 360vh -> 260vh. ?globe=long = old */
 .globe .city text{display:none}
@@ -789,7 +789,7 @@ html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
       <div class="eye rv"><b>WHO WE ARE</b></div>
       <h2 class="d rv">Started with binders.<br><span class="cy">Built for the hobby.</span></h2>
       <p class="rv d1">Two brothers, a stack of binders, and a debate over who had the better collection. That energy still runs through everything we do. Welcome to Swish.</p>
-      <a class="btn rv d2" href="#">Read our story</a>
+      <a class="btn rv d2" href="about.html#story2">Read our story</a>
       <div class="hprog" aria-hidden="true"><b id="whoBar"></b></div>
     </div>
     <div class="win" id="whoWin">
@@ -809,7 +809,7 @@ html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
 <section class="ch" id="ch">
   <div class="hd">
     <div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">A channel for<br><span class="cy">every collector.</span></h2></div>
-    <div class="side rv d1"><b>20 HOURS A DAY. 7 DAYS A WEEK.</b><span>A community for every collector. Dozens of streamers, always live.</span><a class="btn blue" href="#">See all channels</a></div>
+    <div class="side rv d1"><b>20 HOURS A DAY. 7 DAYS A WEEK.</b><span>A community for every collector. Dozens of streamers, always live.</span><a class="btn blue" href="watch.html#channels">See all channels</a></div>
   </div>
   <div class="pfbar" id="pfbar" role="group" aria-label="Filter channels by platform"></div>
   <div class="chs" id="chs"></div>
@@ -849,7 +849,7 @@ html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
   <div class="in-wrap">
     <h2 class="d rv">Meet the crew</h2>
     <p class="lead rv d1">Pull up and say what’s up. The people behind every stream, every rip, every single day.</p>
-    <div class="bar"><div class="tabs" role="tablist" aria-label="Channel" id="tabs"></div><label class="chsel"><span class="sr">Channel</span><select id="chsel"></select></label><a class="btn" href="#">Meet the full crew</a></div>
+    <div class="bar"><div class="tabs" role="tablist" aria-label="Channel" id="tabs"></div><label class="chsel"><span class="sr">Channel</span><select id="chsel"></select></label><a class="btn" href="about.html#team2">Meet the full crew</a></div>
     <div class="rail" id="rail" role="tabpanel"></div>
     <div class="scrub"><button class="arw" id="cprev" aria-label="Previous crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="cbar"></b></div><span class="ct" id="cct"></span><button class="arw" id="cnext" aria-label="Next crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   </div>
@@ -859,6 +859,8 @@ html:not(.ftold) .disc{font-size:9.5px!important;line-height:1.65}
 <!-- 3 · BIG HITS (pinned) -->
 <section class="rip" id="rip">
   <div class="stage">
+    <!-- 12/28 Cael: "Big Hits" header sooner, so people know what the section is before the pack opens. Fades out when the Big Hits title lands. ?bhk=off = before -->
+    <div class="bhk eye" aria-hidden="true"><b>BIG HITS</b></div>
     <div class="fan" id="fan">
       <!-- C2 12/10: five cards in the fan (was three). Outer cards = Brunson + Caitlin Clark, both from the Big Hits set; data-s = position in the fan -->
       <div class="fc" data-s="-2"><div class="fi"><div class="fa"><img src="assets/hits/card-brunson.jpg" alt=""></div></div></div>
@@ -939,7 +941,7 @@ const HCOPY=[
  ['This Is What the Hobby Feels Like.',['Entertainment.','Community. Trust.'],'The best personalities, some of the biggest pulls, and thousands of collectors in on every hit.'],
  ['Founded 2020. Collecting Since 2006.',['Every Collection','Starts with a Feeling.'],'We bring people together through entertainment and a shared love of collecting, on every stream and with every pull.']];
 const CTAS=HV1?[[['Join the Fam','#ch'],['Meet the Crew','#crew']],[['Read our Story','#who'],['Meet the Crew','#crew']],[['Check out biggest hits','#hits'],['Watch Live','#ch']]]
- :[[['Our Story','#who'],['Meet the Team','#crew']],[['Meet the Breakers','#crew'],['Watch Live','#ch']],[['Our Story','#who'],['Meet the Team','#crew']]];
+ :[[['Our Story','#who'],['Meet the Team','#crew']],[['Meet the On-Air Personalities','#crew'],['Watch Live','#ch']],[['Our Story','#who'],['Meet the Team','#crew']]];
 /* 12/10: hero copy is ALL CAPS (client). ?case=title keeps the Title Case option. */if(!HV1&&/[?&]case=title/.test(location.search))document.documentElement.classList.add('htc');
 /* 12/10: all-caps headlines are wide, so the headline shrinks (never grows) until its longest word fits the column; no word is ever cut off by the screen edge */function fitH1(){const h=document.querySelector('#heroCnt h1');if(!h)return;h.style.fontSize='';for(let k=0;k<4;k++){const L=h.getBoundingClientRect().left,W=h.clientWidth;let m=h.scrollWidth;h.querySelectorAll('span').forEach(x=>{const r=document.createRange();r.selectNodeContents(x);m=Math.max(m,r.getBoundingClientRect().right-L)});if(m<=W+1)break;h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*W/m*.99).toFixed(2)+'px'}}addEventListener('resize',()=>fitH1());document.fonts&&document.fonts.ready.then(()=>fitH1());
 function renderCopy(){if(HV1)return;const [o,h,sub]=HCOPY[si],c=$('#heroCnt');c.querySelector('.over').textContent=o;c.querySelector('h1').innerHTML=h.map(x=>`<span>${esc(x)}</span>`).join('');c.querySelector('.sub').textContent=sub;fitH1();
