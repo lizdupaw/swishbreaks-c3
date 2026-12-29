@@ -27,7 +27,7 @@ def nav(cur):
     {a('community.html', 'Swish Community', 'community')}
     {a('learn.html', 'Learn', 'learn', 'hide-md')}
     <a href="#" data-soon class="hide-md">Help {CHEV}</a>
-    <a class="pill" href="watch.html"{' aria-current="page"' if cur == 'watch' else ''}><span class="dot"></span>WATCH LIVE <span class="badge" aria-label="9 live">9</span></a>
+    <a class="pill" href="watch.html"{' aria-current="page"' if cur == 'watch' else ''}><span class="dot"></span>WATCH LIVE <span class="badge" aria-label="10 live">10</span><!-- 12/29 Liz: 10 channels (was 9) --></a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div>
 </nav>
