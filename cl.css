@@ -1187,3 +1187,9 @@ html:not(.w55old) body.ip-watch #channels .side b{font-size:clamp(18px,1.45vw,28
 html:not(.w55old) body.ip-watch #channels .side b em{display:block;font-style:normal;font-size:clamp(56px,5vw,96px);line-height:.88;color:var(--cyan);letter-spacing:.01em;margin-bottom:6px}
 html.w55old body.ip-watch #channels .side b em{font-style:normal}
 body .smsph .sphl .tsub{margin:10px 0 18px}
+/* 12/29 Liz "button issues": CoC "See something" button + text ran past the lead card (1024-1440 wide). Text stays in the card; label "Email us" (address is in the line above). ?cocbtn=old = full address label */
+html body #conduct .cbx0{min-width:0}
+html body #conduct .cbsee{align-self:stretch;min-width:0}
+html body #conduct .cbbtn{max-width:100%}
+html:not(.cocbtnold) body #conduct .cbbtn .cbl0{display:none}
+html.cocbtnold body #conduct .cbbtn .cbl1{display:none}
