@@ -33,3 +33,11 @@ for _f,_d in _D.items():
     assert _s.count(_k)>=1,_p
     _s=_s.replace(_k,_k+_m,1);open(_p,'w').write(_s)
 print('og tags:',', '.join(_D))
+
+# 12/29 Liz: sitemap.xml for the 8 live pages (option/mock pages left out). Swap _SITE for the real domain at launch.
+# Pages stay noindex while this is a prototype, so search engines won't list it yet.
+import datetime as _dt
+_today=_dt.date.today().isoformat()
+_pages=[('',1.0),('watch',.9),('about',.8),('community',.8),('learn',.8),('join-whatnot',.6),('join-fanatics',.6),('join-tiktok',.6)]
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{_SITE}/{p}</loc><lastmod>{_today}</lastmod><priority>{pr}</priority></url>\n' for p,pr in _pages)+'</urlset>\n')
+print('sitemap.xml:',len(_pages),'pages')
