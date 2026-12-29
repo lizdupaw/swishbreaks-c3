@@ -754,7 +754,7 @@ document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
   s.style.setProperty('--ro',Math.min(1,Math.max(0,(p-.32)/.2)).toFixed(3));s.classList.toggle('on',p>.36);if(v)fl(p>.55)}
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
 /* About band: cards rise in one by one like the homepage crew */
-const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
+document.querySelectorAll('#tmrail,#tmrailL,#tmrailM').forEach(rl=>{const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)})
 });
 """
 
@@ -778,10 +778,10 @@ html.mock #team2 .tmband::before{content:"";position:absolute;inset:0;background
 html.mock body:not(.bandold) #team2 .tmband::before{background:url(assets/ff/ff-6217.jpg) center 38%/cover;opacity:.62}
 html.mock body:not(.bandold) #team2 .tmband::after{background:linear-gradient(90deg,rgba(10,10,12,.88),rgba(10,10,12,.35) 55%,rgba(10,10,12,.15)),linear-gradient(180deg,rgba(26,26,26,.9),rgba(26,26,26,0) 22%,rgba(1,130,253,0) 50%,#0182fd)}
 html.mock #team2 .tmband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.92),rgba(10,10,12,0) 60%),linear-gradient(180deg,rgba(1,130,253,0) 45%,#0182fd)}
-html.mock #tmrail>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-html.mock #tmrail>.in{opacity:1;transform:none}
-html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .tcard .rb{margin-top:auto}
-@media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
+html.mock :is(#tmrail,#tmrailL,#tmrailM)>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.mock :is(#tmrail,#tmrailL,#tmrailM)>.in{opacity:1;transform:none}
+html.mock :is(#tmrail,#tmrailL,#tmrailM) .tcard{display:flex;flex-direction:column}html.mock :is(#tmrail,#tmrailL,#tmrailM) .tcard .rb{margin-top:auto}
+@media (prefers-reduced-motion:reduce){html.mock :is(#tmrail,#tmrailL,#tmrailM)>*{opacity:1;transform:none;transition:none}}
 """
 
 

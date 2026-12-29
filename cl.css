@@ -540,9 +540,9 @@ html.st2d .orl{top:34%;height:42%}
 @media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){body.ip-about .tmcrew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))!important}}
 /* 12/18 Liz "match height too": full names take two lines, so tighten the spacing around them to land on the homepage card height */
 @media (min-width:901px){
-body.ip-about #tmrail .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
-body.ip-about #tmrail .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
-body.ip-about #tmrail .tcard>p.h .need{font-size:9px;padding:2px 8px}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>p.h .need{font-size:9px;padding:2px 8px}
 }
 /* 12/18 Liz: "sizing is still wonky" on shorter/smaller windows. Orbit now scales with window HEIGHT as well as width: smaller photos tucked on the card corners, smaller side cards, text sized to fit. ?osz=old = previous sizing */
 @media (min-width:761px){
@@ -1163,7 +1163,7 @@ html.st2d:not(.orbmobold) .oph:nth-child(1){top:-160px!important;left:4%!importa
 html.st2d:not(.orbmobold) .oph:nth-child(2){top:-150px!important;right:4%!important}
 html.st2d:not(.orbmobold) .ocn{bottom:0!important}
 /* About team: swipe rail runs to the screen edge so the next card reads as swipeable, not clipped */
-html:not(.mobold) body.ip-about #tmrail{margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
+html:not(.mobold) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
 }
 @media (max-width:760px){
 html:not(.mobold) body .fqpl{gap:6px!important}
@@ -1194,3 +1194,6 @@ html body #conduct .cbbtn{max-width:100%}
 html:not(.cocbtnold) body #conduct .cbbtn .cbl0{display:none}
 html.cocbtnold body #conduct .cbbtn .cbl1{display:none}
 body .evn .evtt{font-style:normal;font:inherit;color:inherit}
+/* 12/29 Liz "cut offs on these are weird": Leadership/Management rails now get the #tmrail rules (edge bleed, name fit, card animation). Read Bio stays on one line */
+body.ip-about .tcard .rb{white-space:nowrap}
+@media (min-width:901px) and (max-width:1199px){body.ip-about .tmcrew .rail{grid-auto-columns:calc((100% - 3*clamp(12px,1.5vw,34px))/4)!important}}

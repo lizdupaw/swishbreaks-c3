@@ -87,7 +87,7 @@ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 
 /* 12/18 team names on one line like the streamer cards: shrink a name only if it doesn't fit */
-(function(){const fit=()=>{if(innerWidth<901)return;document.querySelectorAll('body.ip-about #tmrail .tcard>h3').forEach(h=>{h.style.removeProperty('--nf');const b=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth,s=h.scrollWidth;if(s>w+1)h.style.setProperty('--nf',Math.max(12,b*w/s*.98).toFixed(2)+'px')})};const go=()=>{fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+(function(){const fit=()=>{if(innerWidth<901)return;document.querySelectorAll('body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>h3').forEach(h=>{h.style.removeProperty('--nf');const b=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth,s=h.scrollWidth;if(s>w+1)h.style.setProperty('--nf',Math.max(12,b*w/s*.98).toFixed(2)+'px')})};const go=()=>{fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 /* 12/18 Code of Conduct finishing pass (?cocfx=off = static) */
 (()=>{const c=document.querySelector('#conduct .cocb');if(!c||/[?&]cocfx=off/.test(location.search))return;const R=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.add('cocfx');
 const g=[...c.querySelectorAll('.cbg')],bars=[...c.querySelectorAll('.cbt i')],n=c.querySelector('.cbn b');

@@ -2161,9 +2161,9 @@ html.st2d .orl{top:34%;height:42%}
 @media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){body.ip-about .tmcrew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))!important}}
 /* 12/18 Liz "match height too": full names take two lines, so tighten the spacing around them to land on the homepage card height */
 @media (min-width:901px){
-body.ip-about #tmrail .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
-body.ip-about #tmrail .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
-body.ip-about #tmrail .tcard>p.h .need{font-size:9px;padding:2px 8px}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>p.h .need{font-size:9px;padding:2px 8px}
 }
 /* 12/18 Liz: "sizing is still wonky" on shorter/smaller windows. Orbit now scales with window HEIGHT as well as width: smaller photos tucked on the card corners, smaller side cards, text sized to fit. ?osz=old = previous sizing */
 @media (min-width:761px){
@@ -2784,7 +2784,7 @@ html.st2d:not(.orbmobold) .oph:nth-child(1){top:-160px!important;left:4%!importa
 html.st2d:not(.orbmobold) .oph:nth-child(2){top:-150px!important;right:4%!important}
 html.st2d:not(.orbmobold) .ocn{bottom:0!important}
 /* About team: swipe rail runs to the screen edge so the next card reads as swipeable, not clipped */
-html:not(.mobold) body.ip-about #tmrail{margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
+html:not(.mobold) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){margin-right:calc(-1*var(--pad,20px))!important;padding-right:var(--pad,20px)!important;scroll-padding-left:0}
 }
 @media (max-width:760px){
 html:not(.mobold) body .fqpl{gap:6px!important}
@@ -2815,6 +2815,9 @@ html body #conduct .cbbtn{max-width:100%}
 html:not(.cocbtnold) body #conduct .cbbtn .cbl0{display:none}
 html.cocbtnold body #conduct .cbbtn .cbl1{display:none}
 body .evn .evtt{font-style:normal;font:inherit;color:inherit}
+/* 12/29 Liz "cut offs on these are weird": Leadership/Management rails now get the #tmrail rules (edge bleed, name fit, card animation). Read Bio stays on one line */
+body.ip-about .tcard .rb{white-space:nowrap}
+@media (min-width:901px) and (max-width:1199px){body.ip-about .tmcrew .rail{grid-auto-columns:calc((100% - 3*clamp(12px,1.5vw,34px))/4)!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2870,10 +2873,10 @@ html.mock #team2 .tmband::before{content:"";position:absolute;inset:0;background
 html.mock body:not(.bandold) #team2 .tmband::before{background:url(assets/ff/ff-6217.jpg) center 38%/cover;opacity:.62}
 html.mock body:not(.bandold) #team2 .tmband::after{background:linear-gradient(90deg,rgba(10,10,12,.88),rgba(10,10,12,.35) 55%,rgba(10,10,12,.15)),linear-gradient(180deg,rgba(26,26,26,.9),rgba(26,26,26,0) 22%,rgba(1,130,253,0) 50%,#0182fd)}
 html.mock #team2 .tmband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.92),rgba(10,10,12,0) 60%),linear-gradient(180deg,rgba(1,130,253,0) 45%,#0182fd)}
-html.mock #tmrail>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-html.mock #tmrail>.in{opacity:1;transform:none}
-html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .tcard .rb{margin-top:auto}
-@media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
+html.mock :is(#tmrail,#tmrailL,#tmrailM)>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.mock :is(#tmrail,#tmrailL,#tmrailM)>.in{opacity:1;transform:none}
+html.mock :is(#tmrail,#tmrailL,#tmrailM) .tcard{display:flex;flex-direction:column}html.mock :is(#tmrail,#tmrailL,#tmrailM) .tcard .rb{margin-top:auto}
+@media (prefers-reduced-motion:reduce){html.mock :is(#tmrail,#tmrailL,#tmrailM)>*{opacity:1;transform:none;transition:none}}
 
 html.mock:not(.rsvring) #pin-reserve{display:none!important}
 html.mock:not(.rsvglass) #rsv-glass,html.mock.rsvglass #rsv-card,html.mock.rsvring #rsv-card,html.mock:not(.rsvglass) .rsvx#rsv-glass{display:none!important}
@@ -2957,7 +2960,7 @@ document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
   s.style.setProperty('--ro',Math.min(1,Math.max(0,(p-.32)/.2)).toFixed(3));s.classList.toggle('on',p>.36);if(v)fl(p>.55)}
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
 /* About band: cards rise in one by one like the homepage crew */
-const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
+document.querySelectorAll('#tmrail,#tmrailL,#tmrailM').forEach(rl=>{const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)})
 });
 
 /* 12/17 Liz: "Use spotlight" = default; ?rsv=card = invitation card */if(!/[?&]rsv=(card|ring)/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
@@ -3095,7 +3098,7 @@ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 
 /* 12/18 team names on one line like the streamer cards: shrink a name only if it doesn't fit */
-(function(){const fit=()=>{if(innerWidth<901)return;document.querySelectorAll('body.ip-about #tmrail .tcard>h3').forEach(h=>{h.style.removeProperty('--nf');const b=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth,s=h.scrollWidth;if(s>w+1)h.style.setProperty('--nf',Math.max(12,b*w/s*.98).toFixed(2)+'px')})};const go=()=>{fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+(function(){const fit=()=>{if(innerWidth<901)return;document.querySelectorAll('body.ip-about :is(#tmrail,#tmrailL,#tmrailM) .tcard>h3').forEach(h=>{h.style.removeProperty('--nf');const b=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth,s=h.scrollWidth;if(s>w+1)h.style.setProperty('--nf',Math.max(12,b*w/s*.98).toFixed(2)+'px')})};const go=()=>{fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 /* 12/18 Code of Conduct finishing pass (?cocfx=off = static) */
 (()=>{const c=document.querySelector('#conduct .cocb');if(!c||/[?&]cocfx=off/.test(location.search))return;const R=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.add('cocfx');
 const g=[...c.querySelectorAll('.cbg')],bars=[...c.querySelectorAll('.cbt i')],n=c.querySelector('.cbn b');
