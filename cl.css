@@ -1224,3 +1224,13 @@ html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:clamp(12px
 html:not(.aharron) body .ahn{display:none}
 /* 12/29 Liz iPhone: glossary term list was 2 newspaper columns that drifted out of line when a term wrapped ("Short print (SP / SSP)"). Now a 2-column grid, rows line up; order reads left to right */
 @media (max-width:900px){#glossary .glx{columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}#glossary .glt{padding:10px 0;min-height:44px}}
+/* 12/29 Liz iPhone: glossary drop-downs on phones (see cl.js) */
+#glossary .gldd{display:none}
+@media (max-width:760px){#glossary.glacc .gld{display:none}#glossary.glacc .glx{display:block!important;columns:auto}
+#glossary.glacc .glt{justify-content:space-between;padding:14px 0;min-height:50px;border-bottom:1px solid #ffffff14;color:#fffb}
+#glossary.glacc .glt:before{display:none}
+#glossary.glacc .glt:after{content:"+";flex:none;margin-left:16px;font:400 22px/1 var(--f-b,"Poppins");color:var(--cyan);transition:transform .3s}
+#glossary.glacc .glt[aria-expanded=true]{color:var(--cyan);border-bottom-color:transparent}
+#glossary.glacc .glt[aria-expanded=true]:after{transform:rotate(45deg)}
+#glossary.glacc .glt[aria-expanded=true]+.gldd{display:block;margin:0;padding:0 0 16px;border-bottom:1px solid #ffffff14;font:400 15px/1.55 var(--f-b,"Poppins");color:#fffd;text-transform:none;letter-spacing:0}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#glossary.glacc .glt:after{transition:none}}

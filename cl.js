@@ -161,3 +161,7 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 (function(){const q=location.search,H=document.documentElement;if(/[?&]aharr=on/.test(q))H.classList.add('aharron');if(/[?&]team=pills/.test(q))H.classList.add('teampills');if(/[?&]ts=old/.test(q))H.classList.add('tsold');if(/[?&]w55=old/.test(q))H.classList.add('w55old')})();
 (function(){if(/[?&]cocbtn=old/.test(location.search))document.documentElement.classList.add('cocbtnold')})();
 (function(){if(/[?&]team=peek/.test(location.search))document.documentElement.classList.add('teampeek')})();
+/* 12/29 Liz iPhone: "you can't see the words meaning" / "maybe a drop down". Phones (≤760): tap a term = its meaning drops down under it; tap again or another term = closes. All closed at first. Card hidden on phones. ?gl=card = previous (card + list) */
+(()=>{const g=document.getElementById('glossary');if(!g||/[?&]gl=(grid|card)/.test(location.search))return;const D=JSON.parse(document.getElementById('gldata').textContent),M=matchMedia('(max-width:760px)'),T=[...g.querySelectorAll('.glt')];g.classList.add('glacc');
+T.forEach((t,i)=>{const d=document.createElement('p');d.className='gldd';d.id='gldd'+i;d.textContent=D[i][1];t.after(d);t.setAttribute('aria-controls',d.id);t.setAttribute('aria-expanded','false');const old=t.onclick;
+t.onclick=e=>{if(!M.matches)return old&&old.call(t,e);const open=t.getAttribute('aria-expanded')!=='true';T.forEach(x=>x.setAttribute('aria-expanded','false'));if(open)t.setAttribute('aria-expanded','true')}})})();

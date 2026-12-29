@@ -2682,6 +2682,16 @@ html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:clamp(12px
 html:not(.aharron) body .ahn{display:none}
 /* 12/29 Liz iPhone: glossary term list was 2 newspaper columns that drifted out of line when a term wrapped ("Short print (SP / SSP)"). Now a 2-column grid, rows line up; order reads left to right */
 @media (max-width:900px){#glossary .glx{columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}#glossary .glt{padding:10px 0;min-height:44px}}
+/* 12/29 Liz iPhone: glossary drop-downs on phones (see cl.js) */
+#glossary .gldd{display:none}
+@media (max-width:760px){#glossary.glacc .gld{display:none}#glossary.glacc .glx{display:block!important;columns:auto}
+#glossary.glacc .glt{justify-content:space-between;padding:14px 0;min-height:50px;border-bottom:1px solid #ffffff14;color:#fffb}
+#glossary.glacc .glt:before{display:none}
+#glossary.glacc .glt:after{content:"+";flex:none;margin-left:16px;font:400 22px/1 var(--f-b,"Poppins");color:var(--cyan);transition:transform .3s}
+#glossary.glacc .glt[aria-expanded=true]{color:var(--cyan);border-bottom-color:transparent}
+#glossary.glacc .glt[aria-expanded=true]:after{transform:rotate(45deg)}
+#glossary.glacc .glt[aria-expanded=true]+.gldd{display:block;margin:0;padding:0 0 16px;border-bottom:1px solid #ffffff14;font:400 15px/1.55 var(--f-b,"Poppins");color:#fffd;text-transform:none;letter-spacing:0}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#glossary.glacc .glt:after{transition:none}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3036,6 +3046,10 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 (function(){const q=location.search,H=document.documentElement;if(/[?&]aharr=on/.test(q))H.classList.add('aharron');if(/[?&]team=pills/.test(q))H.classList.add('teampills');if(/[?&]ts=old/.test(q))H.classList.add('tsold');if(/[?&]w55=old/.test(q))H.classList.add('w55old')})();
 (function(){if(/[?&]cocbtn=old/.test(location.search))document.documentElement.classList.add('cocbtnold')})();
 (function(){if(/[?&]team=peek/.test(location.search))document.documentElement.classList.add('teampeek')})();
+/* 12/29 Liz iPhone: "you can't see the words meaning" / "maybe a drop down". Phones (≤760): tap a term = its meaning drops down under it; tap again or another term = closes. All closed at first. Card hidden on phones. ?gl=card = previous (card + list) */
+(()=>{const g=document.getElementById('glossary');if(!g||/[?&]gl=(grid|card)/.test(location.search))return;const D=JSON.parse(document.getElementById('gldata').textContent),M=matchMedia('(max-width:760px)'),T=[...g.querySelectorAll('.glt')];g.classList.add('glacc');
+T.forEach((t,i)=>{const d=document.createElement('p');d.className='gldd';d.id='gldd'+i;d.textContent=D[i][1];t.after(d);t.setAttribute('aria-controls',d.id);t.setAttribute('aria-expanded','false');const old=t.onclick;
+t.onclick=e=>{if(!M.matches)return old&&old.call(t,e);const open=t.getAttribute('aria-expanded')!=='true';T.forEach(x=>x.setAttribute('aria-expanded','false'));if(open)t.setAttribute('aria-expanded','true')}})})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
