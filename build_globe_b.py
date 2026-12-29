@@ -93,7 +93,7 @@ JS = r"""
   const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,mob=PHONE(),tw=mob?Math.max(54,W*.15):Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;
   items.forEach(o=>{const [x,y,z]=proj(rot(o.la,o.lo));const vis=z>.12,on=vis&&p>=o.at,X=c+x*sc,Y=c+y*sc;
    o.d.style.left=X+'px';o.d.style.top=Y+'px';o.d.classList.toggle('on',on);o.d.style.visibility=vis?'':'hidden';
-   if(o.t){const hideT=mob&&!o.m,von=on&&!hideT,vvis=vis&&!hideT;const th=tw*16/9,tx=mob?Math.max(tw/2+2,Math.min(W-tw/2-2,X+o.mdx*tw)):X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vvis?'':'hidden';
+   if(o.t){const hideT=mob&&!o.m,von=on&&!hideT,vvis=vis&&!hideT;const th=tw*16/9,tx=mob?Math.max(tw/2+2,Math.min(W-tw/2-2,X+o.mdx*tw)):X+o.dx*tw,ty=mob?Math.max(Y+o.dy*tw-th,8-gEl.offsetTop)/* 12/29 Liz: tiles were sliced at the section top on iPhone; stop 8px inside */:Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vvis?'':'hidden';
     // 12/9: connector runs from the dot straight to its own tile's bottom-centre (no lines that miss a video)
     const vx=tx-X,vy=(ty+th-6)-Y,len=Math.hypot(vx,vy);o.st.style.left=X+'px';o.st.style.top=(Y-len)+'px';o.st.style.height=len+'px';
     o.st.style.setProperty('--a',Math.atan2(vx,-vy)+'rad');o.st.classList.toggle('on',von&&len>4);o.st.style.visibility=vvis?'':'hidden';
