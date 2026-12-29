@@ -160,3 +160,4 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 /* 12/28 Cael call toggles */
 (function(){const q=location.search,H=document.documentElement;if(/[?&]aharr=on/.test(q))H.classList.add('aharron');if(/[?&]team=pills/.test(q))H.classList.add('teampills');if(/[?&]ts=old/.test(q))H.classList.add('tsold');if(/[?&]w55=old/.test(q))H.classList.add('w55old')})();
 (function(){if(/[?&]cocbtn=old/.test(location.search))document.documentElement.classList.add('cocbtnold')})();
+(function(){if(/[?&]team=peek/.test(location.search))document.documentElement.classList.add('teampeek')})();

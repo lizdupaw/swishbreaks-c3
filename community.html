@@ -2710,6 +2710,17 @@ body .evn .evtt{font-style:normal;font:inherit;color:inherit}
 /* 12/29 Liz "cut offs on these are weird": Leadership/Management rails now get the #tmrail rules (edge bleed, name fit, card animation). Read Bio stays on one line */
 body.ip-about .tcard .rb{white-space:nowrap}
 @media (min-width:901px) and (max-width:1199px){body.ip-about .tmcrew .rail{grid-auto-columns:calc((100% - 3*clamp(12px,1.5vw,34px))/4)!important}}
+/* 12/29 Liz "issues here": the Text Swish phone grows to fit its messages, so bubbles never run into the number field on short screens */
+#text-swish-band .smsph .sphd{height:auto!important;min-height:clamp(400px,52vh,470px)}
+#text-swish-band .smsph .sphs{height:auto;min-height:inherit}
+#text-swish-band .smsph .sphd{display:flex;flex-direction:column}
+#text-swish-band .smsph .sphs{flex:1}
+#text-swish-band .smsph .sphm{flex:1 0 auto;padding-bottom:18px}
+/* 12/29 Liz "wouldnt show the next tile for headshots on any screensize": whole cards only. ?team=peek = previous */
+html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:clamp(12px,1.5vw,34px);margin-right:0!important;padding-right:0!important;column-gap:var(--tg)!important;grid-auto-columns:calc((100% - 4*var(--tg))/5)!important}
+@media (max-width:1199px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){grid-auto-columns:calc((100% - 3*var(--tg))/4)!important}}
+@media (max-width:900px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){--tg:14px;grid-auto-columns:calc((100% - var(--tg))/2)!important}}
+@media (max-width:560px){html:not(.teampeek) body.ip-about :is(#tmrail,#tmrailL,#tmrailM){grid-auto-columns:100%!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3063,6 +3074,7 @@ if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('f
 /* 12/28 Cael call toggles */
 (function(){const q=location.search,H=document.documentElement;if(/[?&]aharr=on/.test(q))H.classList.add('aharron');if(/[?&]team=pills/.test(q))H.classList.add('teampills');if(/[?&]ts=old/.test(q))H.classList.add('tsold');if(/[?&]w55=old/.test(q))H.classList.add('w55old')})();
 (function(){if(/[?&]cocbtn=old/.test(location.search))document.documentElement.classList.add('cocbtnold')})();
+(function(){if(/[?&]team=peek/.test(location.search))document.documentElement.classList.add('teampeek')})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
